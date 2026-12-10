@@ -13,7 +13,7 @@
 (function () {
   var host = document.querySelector('.lockup[data-anim]');
   if (!host || !host.animate) return;
-  var ar = document.documentElement.lang === 'ar';
+  var ar = false;
   var T = ar ? { c: 'العميل', cs: 'رؤيتك وأهدافك', t: 'الفريق التقني', ts: 'مهندسونا', g: 'هدف واحد', tag: 'فريقان. واتجاه واحد.', aria: 'شعار جو تاندم: العميل والفريق التقني يتجهان معًا نحو هدف واحد' }
              : { c: 'Client', cs: 'Your vision and goals', t: 'Technology team', ts: 'Our engineers', g: 'ONE GOAL', tag: 'Two teams. One direction.', aria: 'GoTandem logo: the client and the technology team move together toward one goal' };
   var F = ar ? "'IBM Plex Sans Arabic',sans-serif" : 'Manrope,sans-serif', M = 'Manrope,sans-serif';
