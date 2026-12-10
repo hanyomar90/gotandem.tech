@@ -207,3 +207,6 @@ html[lang=ar] .fact-bar small{letter-spacing:0;font-size:.82rem}
   .mod-grid,.cap-grid,.fact-bar,.two-col,.next-prods,.svc-detail,.values,.contact-grid{grid-template-columns:1fr}
   .svc-detail{gap:20px}
 }
+/* hero logo animation */
+.gt-anim{background:#0E2A3B;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(14,42,59,.18)}
+.gt-anim-svg{display:block;width:100%;height:auto;direction:ltr}
