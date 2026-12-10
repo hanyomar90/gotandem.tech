@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoTandem Technologies — Two teams. One direction.</title>
+<meta name="description" content="GoTandem Technologies builds software, AI solutions and products for banking, fintech and large corporates.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314213D'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23C9A227'>GT</text></svg>">
+<style>
+  :root{--navy:#14213D;--navy2:#1D2D50;--gold:#C9A227;--teal:#1F8A8A;--cream:#FAF6EC;--ink:#1B1B1B;--muted:#5B6275}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;letter-spacing:.5px}
+  .brand b{font-size:1.15rem}.brand span{color:var(--gold);font-weight:400}
+  nav a{text-decoration:none;margin-left:24px;opacity:.85;font-size:.95rem}nav a:hover{opacity:1;color:var(--gold)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#163a4a 100%);color:#fff;padding:110px 0 120px}
+  .hero .ar{color:var(--gold);font-size:1.2rem;margin-bottom:10px}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.15;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:22px;max-width:620px;font-size:1.15rem;opacity:.9}
+  .btn{display:inline-block;margin-top:34px;padding:14px 28px;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;margin-left:12px}
+  section{padding:90px 0}
+  h2{font-size:2rem;color:var(--navy);margin-bottom:12px}
+  .lead{color:var(--muted);max-width:680px;margin-bottom:44px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .card{background:#fff;border-radius:14px;padding:28px;border-top:4px solid var(--teal);box-shadow:0 2px 14px rgba(20,33,61,.06)}
+  .card h3{color:var(--navy);margin-bottom:8px}.card p{color:var(--muted);font-size:.96rem}
+  .card.gold{border-top-color:var(--gold)}
+  .products{background:var(--navy);color:#fff}.products h2{color:#fff}.products .lead{color:#c9cfdb}
+  .products .card{background:var(--navy2);box-shadow:none}.products .card h3{color:var(--gold)}.products .card p{color:#c9cfdb}
+  .steps{counter-reset:s}.step{position:relative;padding-left:64px;margin-bottom:28px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+  .step h3{color:var(--navy)}.step p{color:var(--muted)}
+  .contact{text-align:center}.contact .btn{margin-top:20px}
+  footer{background:var(--navy);color:#aab3c5;padding:28px 0;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:640px){nav{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><div class="logo">GT</div><b>GoTandem <span>Technologies</span></b></a>
+    <nav><a href="#services">Services</a><a href="#products">Products</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="ar">جو تاندم</div>
+    <h1>Two teams. <em>One direction.</em></h1>
+    <p>GoTandem Technologies builds software, AI solutions and products for banking, fintech and large corporates. We show you what everything will look like before we start, then build it with you until you're satisfied.</p>
+    <a class="btn" href="#contact">Start a conversation</a><a class="btn ghost" href="#products">Our products</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead">Deep banking and enterprise experience, delivered as engineering you can rely on.</p>
+    <div class="grid">
+      <div class="card"><h3>AI Solutions</h3><p>Practical AI that works with your data: analytics, recommendations and automation that fit into the systems you already run.</p></div>
+      <div class="card"><h3>Web &amp; Mobile</h3><p>Secure customer-facing and back-office applications, built for regulated environments.</p></div>
+      <div class="card"><h3>Integrations</h3><p>Connecting core banking, payment networks and enterprise platforms reliably, end to end.</p></div>
+      <div class="card gold"><h3>Banking &amp; Fintech</h3><p>Solution architecture and delivery for banks, fintechs and large corporates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <h2>Our products</h2>
+    <p class="lead">Products built by GoTandem, designed to plug into any core.</p>
+    <div class="grid">
+      <div class="card"><h3>GoTandem Trade</h3><p>A full trade finance suite covering Letters of Credit, Documentary Collections and Letters of Guarantee. Independent, licensable flows that work with any core banking system.</p></div>
+      <div class="card"><h3>Supply Chain Finance</h3><p>A full supply chain finance product connecting anchors, suppliers and the bank on one platform.</p></div>
+      <div class="card"><h3>GoTandem Flow</h3><p>A workflow engine and low-code designer (Flow Studio) for modelling, running and monitoring business processes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <p class="lead">In tandem with you, from the first sketch to the last release.</p>
+    <div class="steps">
+      <div class="step"><h3>See it first</h3><p>Before any build starts, we show you exactly what the solution will look like.</p></div>
+      <div class="step"><h3>Start together</h3><p>Your team and ours agree on one direction and one plan.</p></div>
+      <div class="step"><h3>Continue together</h3><p>We keep delivering and improving until you're satisfied.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build together</h2>
+    <p class="lead" style="margin:0 auto">Tell us what you're planning and we'll show you what it could look like.</p>
+    <a class="btn" href="mailto:contact@gotandem.tech?subject=GoTandem%20enquiry">Email us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="y">2026</span> GoTandem Technologies. All rights reserved.</span><span>gotandem.tech</span></div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
