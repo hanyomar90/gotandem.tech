@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile banking journey demo — GoTandem Digital Channels</title>
+<meta name="description" content="An interactive demonstration of a mobile banking journey: biometric or password login, one-time password, everyday banking, transfers, cards and loans.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gotandem.tech/services/digital-channels/demo/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E2A3B">
+<style>@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+</style>
+<style>
+/* VOICE: a demonstration of a banking app, calm and precise. IDEA: a real phone on the desk you can use. PICTURE: the phone itself.
+   COLOUR: GoTandem navy, gold accent, teal secondary, sand ground. TYPE: Manrope headings, Inter UI. LAYOUT: phone left, journey guide right. */
+:root{--ink:#0E2A3B;--ink2:#163E52;--gold:#C8963E;--goldd:#8A6420;--teal:#1F6F78;--tsoft:#E3EFF0;--mint:#8FC3C9;--sand:#F5F1E8;--bg:#F4F6F7;--line:#E6EAEC;--muted:#55646B;--ok:#2E7D5B;--red:#B3412E}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:#33434C;background:var(--sand);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.page{max-width:1180px;margin:0 auto;padding:34px 24px 50px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:start}
+</style>
+</head>
+<body>
+<main class="page">
+
+<style>
+.device{position:sticky;top:20px;width:390px;height:844px;border-radius:58px;background:#0B1F2B;padding:13px;box-shadow:0 0 0 2px #2A3B46,0 40px 80px rgba(14,42,59,.35);transform-origin:top left}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg)}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000;z-index:30}
+.status{position:absolute;inset:0 0 auto;height:52px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font:600 15px Inter,system-ui,sans-serif;z-index:25;color:var(--ink);pointer-events:none}
+.status.light{color:#fff}
+.status .ic{display:flex;gap:6px;align-items:center}
+.demo-b{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--gold);color:var(--ink);font:800 .58rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.8px;vertical-align:2px}
+.homebar{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#0B1F2B;opacity:.85;z-index:30;pointer-events:none}
+.homebar.light{background:#fff}
+.views{position:absolute;inset:0}
+.v{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.v.enter{animation:push .38s cubic-bezier(.2,.8,.2,1)}.v.back{animation:pop .38s cubic-bezier(.2,.8,.2,1)}.v.fade{animation:fade .35s ease}
+@keyframes push{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pop{from{transform:translateX(-30%);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.scroll{flex:1;overflow-y:auto;padding:58px 20px 24px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.nb{display:flex;align-items:center;gap:8px;margin-bottom:14px;min-height:40px}
+.nb h2{font:800 1.15rem Manrope,sans-serif;color:var(--ink);flex:1;text-align:center;margin-right:40px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.big-t{font:800 1.75rem/1.15 Manrope,sans-serif;color:var(--ink);margin:6px 0 6px}
+.sub{color:var(--muted);font-size:.93rem}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:700 1rem Inter,sans-serif;cursor:pointer;background:var(--gold);color:var(--ink);text-align:center;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}.btn.ink{background:var(--ink);color:#fff}.btn.ghost{background:transparent;color:var(--teal)}.btn.soft{background:var(--tsoft);color:var(--teal)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,150,62,.55)}60%{box-shadow:0 0 0 10px rgba(200,150,62,0)}}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.fld input{font:500 1rem Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink);outline:0;width:100%}
+.fld input:focus{border-color:var(--teal)}
+.segc{display:grid;grid-template-columns:repeat(3,1fr);background:#E4E9EB;border-radius:12px;padding:3px;margin:16px 0}
+.segc button{border:0;background:transparent;border-radius:10px;padding:9px;font:600 .9rem Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.segc button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card-w{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row b{color:var(--ink);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border:0}
+.tx .ti{width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none}
+.tx .tn{flex:1}.tx .tn b{display:block;color:var(--ink);font-weight:600;font-size:.93rem}.tx .tn small{color:var(--muted);font-size:.78rem}
+/* tab bar */
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px 26px;z-index:5}
+.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:3px;font:600 .66rem Inter,system-ui,sans-serif;color:#8A979E;cursor:pointer;padding:4px 0}
+.tabbar button.on{color:var(--ink)}.tabbar button.on svg{stroke:var(--gold)}
+/* home */
+.hero-h{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;margin:-58px -20px 0;padding:62px 20px 74px;border-radius:0 0 28px 28px}
+.hello{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:800 .95rem Manrope,Inter,system-ui,sans-serif}
+.hello b{display:block;font:700 1rem Manrope,Inter,system-ui,sans-serif}.hello small{color:#B8C7CE;font-size:.8rem}
+.bal-l{color:#B8C7CE;font-size:.82rem;display:flex;align-items:center;gap:8px}
+.bal{font:800 2.1rem Manrope,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+.eye{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:3px 7px;cursor:pointer;font:600 .72rem Inter,system-ui,sans-serif}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border-radius:18px;padding:14px 8px;margin:-52px 0 14px;position:relative;box-shadow:0 10px 24px rgba(14,42,59,.08)}
+.qa button{border:0;background:none;display:grid;justify-items:center;gap:6px;font:600 .74rem Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.qa .q{width:46px;height:46px;border-radius:14px;background:var(--sand);display:grid;place-items:center}
+.acc-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+.acc-rail::-webkit-scrollbar{display:none}
+.acc{flex:none;width:200px;scroll-snap-align:start;background:#fff;border-radius:16px;padding:14px;cursor:pointer;border:0;text-align:left;font:inherit}
+.acc small{color:var(--muted);font-size:.76rem}.acc b{display:block;font:800 1.15rem Manrope,Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:4px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px}
+.sec-h b{font:800 1rem Manrope,Inter,system-ui,sans-serif;color:var(--ink)}.sec-h span{color:var(--teal);font-size:.82rem;font-weight:600}
+/* bank card */
+.bcard{aspect-ratio:1.586;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,#0E2A3B 0%,#1F6F78 100%);position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(14,42,59,.25);transition:filter .3s}
+.bcard::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:22px solid rgba(255,255,255,.07)}
+.bcard .chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#E8C77E,#B5893A);margin-top:22px}
+.bcard .pan{font:600 1.05rem Inter,system-ui,sans-serif;letter-spacing:2px;margin-top:16px;font-variant-numeric:tabular-nums}
+.bcard .meta{display:flex;justify-content:space-between;font-size:.72rem;color:#C9D5DA;margin-top:8px}
+.bcard.frozen{filter:grayscale(1) brightness(.85)}
+.bcard .fz{position:absolute;inset:0;display:none;place-items:center;background:rgba(14,42,59,.35);font:700 1rem Manrope,Inter,system-ui,sans-serif}
+.bcard.frozen .fz{display:grid}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border:0}
+.sw{width:50px;height:30px;border-radius:15px;background:#D0D8DC;position:relative;border:0;cursor:pointer;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--teal)}.sw.on::after{transform:translateX(20px)}
+/* keypad + otp */
+.otp{display:flex;gap:8px;justify-content:center;margin:22px 0 10px}
+.otp span{width:44px;height:54px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:800 1.4rem Manrope,Inter,system-ui,sans-serif;color:var(--ink)}
+.otp span.cur{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.18)}
+.otp.err span{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#D9DEE1;margin:auto -20px -24px;padding:8px 8px 30px}
+.kp button{border:0;background:#fff;border-radius:8px;padding:11px 0;font:500 1.4rem Inter,system-ui,sans-serif;color:#111;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.kp button.blank{background:transparent;box-shadow:none}
+.kp button:active{background:#C9D0D4}
+.sms{background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;border:0;width:100%;text-align:left;font:inherit;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.sms .si{width:30px;height:30px;border-radius:8px;background:#34C759;display:grid;place-items:center;flex:none}
+.sms b{display:block;font-size:.8rem;color:#111}.sms small{color:var(--muted);font-size:.76rem}
+/* face id */
+.faceid{position:absolute;inset:0;background:rgba(14,42,59,.55);backdrop-filter:blur(8px);display:grid;place-items:center;z-index:20;animation:fade .2s}
+.fi-box{width:170px;height:170px;border-radius:36px;background:rgba(30,40,46,.92);display:grid;place-items:center;color:#fff;font:600 .9rem Inter,system-ui,sans-serif;gap:4px;align-content:center}
+.fi-box svg{width:74px;height:74px}
+.fi-box .scan{stroke-dasharray:4 4;animation:spin 1.2s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sheet + success */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:18;animation:fade .25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px 34px;z-index:19;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#D5DCDF;margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.done{display:grid;justify-items:center;text-align:center;gap:10px;margin-top:40px}
+.tickc{width:86px;height:86px;border-radius:50%;background:#E2F2EA;display:grid;place-items:center;animation:popin .45s cubic-bezier(.34,1.56,.64,1)}
+.tickc svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .25s forwards}
+@keyframes popin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.range{width:100%;accent-color:var(--gold);margin:8px 0 2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 .85rem Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chips button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.ben{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;border-width:0 0 1px;background:none;width:100%;text-align:left;font:inherit}
+.amt{font:800 2.6rem Manrope,Inter,system-ui,sans-serif;color:var(--ink);text-align:center;margin:24px 0 4px;font-variant-numeric:tabular-nums}
+.splash{background:linear-gradient(160deg,var(--ink),var(--ink2));align-items:center;justify-content:center;color:#fff;text-align:center}
+.toast{position:absolute;top:58px;left:16px;right:16px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:.86rem;z-index:22;animation:drop .3s}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}}
+</style>
+<div class="device" id="device">
+ <div class="screen" id="screen">
+  <div class="island"></div>
+  <div class="status" id="status"><span>9:41 <span class="demo-b">DEMO</span></span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4a10 10 0 0114 0M3.5 6.8a6.5 6.5 0 019 0M6 9.5a3 3 0 014 0"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4" stroke="currentColor" stroke-linecap="round" opacity=".4"/></svg></span></div>
+  <div class="views" id="views"></div>
+  <div class="homebar" id="homebar"></div>
+ </div>
+</div>
+
+<style>
+.guide{padding-top:10px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal)}
+.guide h1{font:800 clamp(1.9rem,3.4vw,2.6rem)/1.12 Manrope,sans-serif;color:var(--ink);margin:8px 0 10px}
+.guide .lead{max-width:540px}
+.note{font-size:.84rem;color:var(--muted);margin-top:8px}
+.jr{list-style:none;margin:26px 0 0;display:grid;gap:6px;position:relative;max-width:520px}
+.jr::before{content:"";position:absolute;left:21px;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(180deg,#C9BFA8 0 6px,transparent 6px 11px)}
+.jr button{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:14px;cursor:pointer;font:inherit;color:inherit}
+.jr button:hover{background:#fff}
+.jr .d{flex:none;width:24px;height:24px;margin:2px 0 0 0;border-radius:50%;background:#5E7480;position:relative;z-index:1;transition:background .3s,transform .3s}
+.jr b{display:block;font:700 1rem Manrope,Inter,system-ui,sans-serif;color:var(--ink)}.jr small{color:var(--muted);font-size:.88rem}
+.jr li.done .d{background:var(--gold)}
+.jr li.cur button{background:#fff;box-shadow:0 6px 16px rgba(14,42,59,.06)}.jr li.cur .d{background:var(--ink);transform:scale(1.15)}
+.back-link{display:inline-block;margin-bottom:14px;color:var(--teal);font-weight:600;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+html.embed .back-link{display:none}
+html.embed body{background:transparent}
+.reset{margin-top:18px;border:0;background:none;color:var(--teal);font:600 .93rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.page{grid-template-columns:1fr;gap:28px}.guide{order:-1}.device{position:relative;top:0;margin:0 auto}}
+@media(max-width:440px){.page{padding:20px 12px 40px}}
+</style>
+<div class="guide">
+ <a class="back-link" href="/services/digital-channels/" target="_top">← Back to Digital Channels</a>
+ <div class="eyebrow">Demo · Digital Channels</div>
+ <h1>See a mobile banking journey in action.</h1>
+ <p class="lead">An interactive demonstration of the kind of journeys we design and build for banks: log in with Face ID or a password, confirm with a one-time password, then bank, transfer, manage cards and apply for a loan. Tap the highlighted buttons, or jump to any step.</p>
+ <p class="note">This is a demonstration, not a product. Every bank’s app is designed around its own brand, journeys and systems. Sample data only: no real accounts, codes or money.</p>
+ <ol class="jr" id="jr"></ol>
+ <button class="reset" id="reset">Start again from the beginning</button>
+</div>
+</main>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add("embed");
+{
+/* ---------- icons ---------- */
+const I={
+ back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
+ acc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg>',
+ pay:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+ card:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>',
+ loan:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2.1 0 2.8 5.8 1.5 5.8 4.1 0 1.3-1.2 2.2-3 2.2-1.3 0-2.4-.5-3-1.4M12 6.5V8M12 16.6V18"/></svg>',
+ bill:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg>',
+ face:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 10v1M15 10v1M12 10v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg>',
+ shop:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 11a2 2 0 01-2 1.8h-9a2 2 0 01-2-1.8z M9 7V6a3 3 0 016 0v1"/></svg>',
+ in:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
+ bolt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+ tick:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ bank:'<svg width="58" height="58" viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="30" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="10 9"/><text x="60" y="74" text-anchor="middle" font-family="Manrope,Inter,system-ui,sans-serif" font-weight="800" font-size="38" fill="#fff">YB</text></svg>'
+};
+/* ---------- state ---------- */
+const S={reg:'card',bal:true,frozen:false,online:true,wallet:false,loanAmt:150000,loanTen:36,ben:null,amt:'',otpFor:null,otp:'',tab:'home',main:94250,loanDone:false};
+const fmt=n=>'EGP '+Math.round(n).toLocaleString('en-US');
+const views=document.getElementById('views'),statusEl=document.getElementById('status'),hb=document.getElementById('homebar');
+let stack=[];
+const JOURNEY=[['login','Log in','Face ID or username and password'],['otp','Verify','2FA one-time password'],['home','Bank every day','Balance, accounts, transactions'],['transfer','Pay & transfer','Beneficiary, amount, OTP'],['cards','Cards & wallets','Freeze, controls, add to wallet'],['loan','Borrow','Loan calculator and application']];
+const reached=new Set();
+function guide(cur){
+ const order=JOURNEY.map(j=>j[0]);const ci=order.indexOf(cur);if(ci>=0)reached.add(cur);
+ document.getElementById('jr').innerHTML=JOURNEY.map(([k,t,s])=>`<li class="${k===cur?'cur':''} ${reached.has(k)&&k!==cur?'done':''}"><button data-go="${k}"><span class="d"></span><span><b>${t}</b><small>${s}</small></span></button></li>`).join('');
+}
+/* ---------- screens ---------- */
+const nav=(title,back=true)=>`<div class="nb">${back?`<button class="icon-btn" data-act="back" aria-label="Back">${I.back}</button>`:'<span style="width:40px"></span>'}<h2>${title}</h2></div>`;
+const tabbar=t=>`<nav class="tabbar">${[['home','Home',I.home],['accounts','Accounts',I.acc],['transfer','Transfer',I.pay],['cards','Cards',I.card],['loan','Loans',I.loan]].map(([k,n,ic])=>`<button data-tab="${k}" class="${t===k?'on':''}">${ic}${n}</button>`).join('')}</nav>`;
+const kp=()=>`<div class="kp">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<button data-key="${k}" class="${k===''?'blank':''}" ${k===''?'disabled':''} aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('')}</div>`;
+const SCR={
+ splash:()=>({dark:true,html:`<div class="v splash fade">${I.bank.replace('width="58" height="58"','width="84" height="84"')}<p style="font:800 1.6rem Manrope,Inter,system-ui,sans-serif;margin-top:16px">Your Bank</p><p style="color:#B8C7CE;font-size:.85rem">Demo app · your brand here</p><div style="position:absolute;bottom:70px;left:24px;right:24px;display:grid;gap:10px"><button class="btn pulse" data-go="login">Log in</button></div></div>`}),
+ login:()=>({html:`<div class="v"><div class="scroll">${nav('',stack.length>1)}<div style="display:grid;justify-items:center;text-align:center;margin-top:20px">${I.bank.replace('stroke="#fff"','stroke="#0E2A3B"').replace('fill="#fff"','fill="#0E2A3B"')}<p class="big-t" style="margin-top:14px">Welcome back, Nour</p><p class="sub">Log in to Your Bank</p><button class="icon-btn pulse" data-act="faceid" style="width:86px;height:86px;border-radius:24px;margin:26px 0 8px;border:2px solid var(--gold)" aria-label="Log in with Face ID"><span style="width:46px;height:46px;display:block;color:var(--ink)">${I.face}</span></button><p class="sub" style="font-size:.85rem">Log in with Face ID</p></div><p style="text-align:center;color:var(--muted);font-size:.8rem;margin:26px 0 12px">or log in manually</p><div class="fld"><label>Username</label><input value="nour.sample" aria-label="Username"></div><div class="fld"><label>Password</label><input type="password" value="password1" aria-label="Password"></div></div><div style="padding:0 20px 40px"><button class="btn ink" data-otp="login">Log in</button></div></div>`}),
+ otp:()=>({html:`<div class="v"><div class="scroll" style="display:flex;flex-direction:column">${nav('Verification')}<p class="big-t" style="text-align:center">Enter the code</p><p class="sub" style="text-align:center">We sent a 6-digit code to<br><b style="color:var(--ink)">+20 10 •••• 5821</b></p><div class="otp" id="otpbox">${[0,1,2,3,4,5].map(i=>`<span class="${i===S.otp.length?'cur':''}">${S.otp[i]||''}</span>`).join('')}</div><p class="sub" style="text-align:center;font-size:.8rem">Resend code in 0:42</p><div style="margin-top:auto;padding-top:14px"><button class="sms pulse" data-act="autofill"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></span><span><b>From Messages</b><small>Tap to fill: 390261</small></span></button></div>${kp()}</div></div>`}),
+ home:()=>({tabs:true,html:`<div class="v"><div class="scroll"><div class="hero-h"><div class="hello"><div class="av">N</div><div><b>Good morning, Nour</b><small>Last login today 09:38</small></div></div><div class="bal-l">Total balance <button class="eye" data-act="eye">${S.bal?'Hide':'Show'}</button></div><div class="bal">${S.bal?fmt(S.main+250000):'EGP ••••••'}</div></div><div class="qa"><button data-go="transfer"><span class="q">${I.pay.replace('currentColor','#0E2A3B')}</span>Transfer</button><button data-act="bills"><span class="q">${I.bill}</span>Pay bills</button><button data-go="cards"><span class="q">${I.card.replace('currentColor','#0E2A3B')}</span>Cards</button><button data-go="loan"><span class="q">${I.loan.replace('currentColor','#0E2A3B')}</span>Loans</button></div><div class="sec-h"><b>My accounts</b><span>${2} accounts</span></div><div class="acc-rail"><button class="acc" data-go="accounts"><small>Current account · 01</small><b>${S.bal?fmt(S.main):'••••••'}</b><small>1001 2345 6789 01</small></button><button class="acc" data-go="accounts"><small>Savings account · 02</small><b>${S.bal?fmt(250000):'••••••'}</b><small>1001 2345 6789 02</small></button></div><div class="sec-h"><b>Recent activity</b><span>See all</span></div><div class="card-w" style="padding:4px 16px">${tx()}</div></div>${tabbar('home')}</div>`}),
+ accounts:()=>({tabs:true,html:`<div class="v"><div class="scroll">${nav('Accounts',false)}<div class="card-w">${[['Current account','1001 2345 6789 01',S.main],['Savings account','1001 2345 6789 02',250000]].map(([n,no,b])=>`<div class="row"><span><b style="display:block">${n}</b><small class="sub" style="font-size:.78rem">${no}</small></span><b class="num">${S.bal?fmt(b):'••••••'}</b></div>`).join('')}</div><div class="sec-h"><b>Current account activity</b></div><div class="card-w" style="padding:4px 16px">${tx(true)}</div></div>${tabbar('accounts')}</div>`}),
+ transfer:()=>({tabs:true,html:`<div class="v"><div class="scroll">${nav('Transfer',false)}<p class="sub" style="margin-bottom:8px">Choose who to send money to</p><div class="card-w" style="padding:4px 16px">${[['Ahmed Sample','Your Bank · ••• 2210'],['Mona Sample','InstaPay · mona@sample'],['Sample Supplies Co.','Other bank · ••• 7781']].map(([n,d],i)=>`<button class="ben ${i===0?'pulse':''}" data-ben="${i}" style="border-radius:10px"><span class="av" style="background:var(--tsoft);color:var(--teal)">${n[0]}</span><span style="flex:1"><b style="display:block;color:var(--ink);font-weight:600">${n}</b><small class="sub" style="font-size:.78rem">${d}</small></span>${I.back.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')}</button>`).join('')}</div><button class="btn soft" data-act="addben">+ Add beneficiary</button></div>${tabbar('transfer')}</div>`}),
+ amount:()=>{const b=BEN[S.ben];return{html:`<div class="v"><div class="scroll" style="display:flex;flex-direction:column">${nav('Amount')}<p class="sub" style="text-align:center">To <b style="color:var(--ink)">${b[0]}</b></p><div class="amt">EGP ${S.amt?(+S.amt).toLocaleString('en-US'):'0'}</div><p class="sub" style="text-align:center;font-size:.8rem">From current account · Available ${fmt(S.main)}</p><div class="chips" style="justify-content:center;margin-top:14px">${[500,1500,5000].map(v=>`<button data-amt="${v}">${v.toLocaleString('en-US')}</button>`).join('')}</div><div style="margin-top:auto;padding:14px 0 10px"><button class="btn ${S.amt?'pulse':''}" data-go="review" ${S.amt&&+S.amt<=S.main?'':'disabled'}>Continue</button></div>${kp()}</div></div>`}},
+ review:()=>{const b=BEN[S.ben];return{html:`<div class="v"><div class="scroll">${nav('Review')}<div class="card-w">${[['To',b[0]],['Account',b[1]],['From','Current account · 01'],['Amount',fmt(+S.amt)],['Fees','EGP 0'],['When','Now']].map(([a,v])=>`<div class="row"><span class="sub">${a}</span><b class="num">${v}</b></div>`).join('')}</div><div class="fld"><label>Note (optional)</label><input value="Rent — December" aria-label="Note"></div></div><div style="padding:0 20px 40px"><button class="btn pulse" data-otp="transfer">Confirm transfer</button></div></div>`}},
+ success:()=>({html:`<div class="v fade"><div class="scroll"><div class="done"><div class="tickc">${I.tick}</div><p class="big-t">${S.okTitle}</p><p class="sub">${S.okSub}</p></div><div class="card-w" style="margin-top:24px">${S.okRows.map(([a,v])=>`<div class="row"><span class="sub">${a}</span><b class="num">${v}</b></div>`).join('')}</div></div><div style="padding:0 20px 40px;display:grid;gap:8px"><button class="btn ink" data-act="toHome">Back to home</button></div></div>`}),
+ cards:()=>({tabs:true,html:`<div class="v"><div class="scroll">${nav('Cards',false)}<div class="bcard ${S.frozen?'frozen':''}"><div style="display:flex;justify-content:space-between;font:700 .9rem Manrope,Inter,system-ui,sans-serif"><span>Your Bank</span><span>Debit</span></div><div class="chip"></div><div class="pan">5299 •••• •••• 4417</div><div class="meta"><span>NOUR SAMPLE</span><span>12/29</span></div><div class="fz">Card frozen</div></div><div class="card-w" style="margin-top:16px;padding:4px 16px"><div class="tg"><span><b style="color:var(--ink)">Freeze card</b><br><small class="sub" style="font-size:.78rem">Block all payments instantly</small></span><button class="sw ${S.frozen?'on':''} ${!S.frozen&&!S.wallet?'':''}" data-act="freeze" aria-label="Freeze card"></button></div><div class="tg"><span><b style="color:var(--ink)">Online payments</b><br><small class="sub" style="font-size:.78rem">Shopping on websites and apps</small></span><button class="sw ${S.online?'on':''}" data-act="online" aria-label="Online payments"></button></div><div class="row"><span><b>Daily limit</b></span><b class="num">EGP 50,000</b></div></div><button class="btn ink ${S.wallet?'':'pulse'}" data-act="wallet" ${S.wallet?'disabled':''}>${S.wallet?'Added to your wallet ✓':'Add to wallet'}</button></div>${tabbar('cards')}</div>`}),
+ loan:()=>{const r=0.24/12,n=S.loanTen,inst=S.loanAmt*r/(1-Math.pow(1+r,-n));return{tabs:true,html:`<div class="v"><div class="scroll">${nav('Personal loan',false)}<div class="card-w"><p class="sub">How much do you need?</p><p style="font:800 1.9rem Manrope,Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums">${fmt(S.loanAmt)}</p><input class="range" type="range" min="20000" max="500000" step="10000" value="${S.loanAmt}" data-range="amt" aria-label="Loan amount"><div style="display:flex;justify-content:space-between" class="sub"><small>EGP 20,000</small><small>EGP 500,000</small></div></div><div class="card-w"><p class="sub" style="margin-bottom:8px">Repay over</p><div class="chips">${[12,24,36,48,60].map(m=>`<button data-ten="${m}" class="${S.loanTen===m?'on':''}">${m} months</button>`).join('')}</div></div><div class="card-w" style="background:var(--ink);color:#fff"><p style="color:#B8C7CE;font-size:.82rem">Estimated monthly instalment</p><p style="font:800 1.7rem Manrope,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums">${fmt(inst)}</p><p style="color:#B8C7CE;font-size:.74rem">Illustrative rate for this demo only</p></div><button class="btn ${S.loanDone?'':'pulse'}" data-otp="loan" ${S.loanDone?'disabled':''}>${S.loanDone?'Application submitted ✓':'Apply now'}</button></div>${tabbar('loan')}</div>`}},
+};
+const BEN=[['Ahmed Sample','Your Bank · ••• 2210'],['Mona Sample','InstaPay · mona@sample'],['Sample Supplies Co.','Other bank · ••• 7781']];
+function tx(more){const L=[[I.shop,'Supermarket','Today · Card',-1240],[I.in,'Salary','Yesterday · Transfer in',22000],[I.bolt,'Electricity bill','8 Dec · Bill payment',-685],[I.shop,'Online order','6 Dec · Card',-2310]];if(more)L.push([I.pay.replace('currentColor','#0E2A3B'),'Transfer to Ahmed','4 Dec · Transfer out',-3000]);return L.map(([ic,n,d,a])=>`<div class="tx"><span class="ti">${ic}</span><span class="tn"><b>${n}</b><small>${d}</small></span><b class="num ${a>0?'pos':''}" style="font-weight:600">${a>0?'+':'−'}${fmt(Math.abs(a)).replace('EGP ','EGP ')}</b></div>`).join('')}
+/* ---------- render / navigation ---------- */
+function show(name,anim='enter',push=true){
+ if(push)stack.push(name);
+ const s=SCR[name]();views.innerHTML=s.html;const v=views.firstElementChild;if(anim&&v)v.classList.add(anim);
+ const dark=!!s.dark||name==='home';statusEl.classList.toggle('light',dark);hb.classList.toggle('light',!!s.dark);
+ guide(name==='amount'||name==='review'?'transfer':name==='accounts'?'home':name==='success'?(S.okFrom||'home'):name==='splash'?'login':name);
+}
+function rerender(){const n=stack[stack.length-1];show(n,null,false)}
+function back(){if(stack.length>1){stack.pop();show(stack[stack.length-1],'back',false)}}
+function goTab(t){stack=['home'];if(t!=='home')stack.push(t);show(t,'fade',false)}
+function startOTP(f){S.otpFor=f;S.otp='';show('otp')}
+function otpDone(){
+ const f=S.otpFor;
+ if(f==='login'){stack=[];show('home','fade')}
+ else if(f==='transfer'){const b=BEN[S.ben];S.main-= +S.amt;S.okTitle='Money sent';S.okSub='Your transfer was completed.';S.okRows=[['To',b[0]],['Amount',fmt(+S.amt)],['Reference','TRX-2026-48810']];S.okFrom='transfer';S.amt='';stack=['home','success'];show('success','fade',false)}
+ else if(f==='loan'){S.loanDone=true;S.okTitle='Application received';S.okSub='We’ll review it and update you in the app.';S.okRows=[['Amount',fmt(S.loanAmt)],['Tenor',S.loanTen+' months'],['Reference','LN-2026-10552']];S.okFrom='loan';stack=['home','success'];show('success','fade',false)}
+}
+function toast(t){setTimeout(()=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.getElementById('screen').appendChild(d);setTimeout(()=>d.remove(),2600)},350)}
+function faceid(){const d=document.createElement('div');d.className='faceid';d.innerHTML=`<div class="fi-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle class="scan" cx="12" cy="12" r="10"/></svg><span>Face ID</span></div>`;document.getElementById('screen').appendChild(d);
+ setTimeout(()=>{d.querySelector('.fi-box').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#5FD38D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Recognised</span>`},1300);
+ setTimeout(()=>{d.remove();startOTP('login')},2000)}
+function sheet(html){const bg=document.createElement('div');bg.className='sheet-bg';const sh=document.createElement('div');sh.className='sheet';sh.innerHTML=html;const sc=document.getElementById('screen');sc.append(bg,sh);const close=()=>{bg.remove();sh.remove()};bg.onclick=close;sh.querySelector('[data-close]')?.addEventListener('click',close);return{sh,close}}
+document.getElementById('screen').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){if(['transfer','cards','loan','accounts','home'].includes(d.go)&&stack.includes('home')){goTab(d.go)}else if(d.go==='review'){show('review')}else{stack=stack.length?stack:['splash'];show(d.go)}}
+ else if(d.tab)goTab(d.tab);
+ else if(d.otp)startOTP(d.otp);
+ else if(d.ben){S.ben=+d.ben;S.amt='';show('amount')}
+ else if(d.amt){S.amt=d.amt;rerender()}
+ else if(d.ten){S.loanTen=+d.ten;rerender()}
+ else if(d.key!==undefined&&d.key!==''){const cur=stack[stack.length-1];
+  if(cur==='otp'){if(d.key==='⌫')S.otp=S.otp.slice(0,-1);else if(S.otp.length<6)S.otp+=d.key;rerender();if(S.otp.length===6)setTimeout(otpDone,350)}
+  if(cur==='amount'){if(d.key==='⌫')S.amt=S.amt.slice(0,-1);else if(S.amt.length<7)S.amt=(S.amt+d.key).replace(/^0+/,'');rerender()}}
+ else if(d.act==='back')back();
+ else if(d.act==='faceid')faceid();
+ else if(d.act==='autofill'){S.otp='390261';rerender();setTimeout(otpDone,450)}
+ else if(d.act==='eye'){S.bal=!S.bal;rerender()}
+ else if(d.act==='freeze'){S.frozen=!S.frozen;rerender();toast(S.frozen?'Card frozen. Payments are blocked.':'Card unfrozen.')}
+ else if(d.act==='online'){S.online=!S.online;rerender()}
+ else if(d.act==='wallet'){const {sh,close}=sheet(`<p class="big-t" style="font-size:1.3rem">Add to wallet</p><div class="bcard" style="margin:12px 0;transform:scale(.9)"><div style="font:700 .9rem Manrope,Inter,system-ui,sans-serif">Your Bank</div><div class="chip"></div><div class="pan">•••• 4417</div></div><p class="sub" style="font-size:.86rem;margin-bottom:14px">Your card number is replaced by a secure token on your phone. Shops never see your real card number.</p><button class="btn ink" id="addw">Add card</button>`);sh.querySelector('#addw').onclick=()=>{sh.querySelector('#addw').textContent='Adding…';setTimeout(()=>{close();S.wallet=true;rerender();toast('Card added to your wallet.')},900)}}
+ else if(d.act==='bills'){sheet(`<p class="big-t" style="font-size:1.3rem">Pay bills</p><p class="sub" style="margin-bottom:12px">Billers in this demo</p>${['Electricity','Water','Mobile','Internet'].map(x=>`<div class="row"><b>${x}</b><span class="sub">Sample biller</span></div>`).join('')}<button class="btn soft" data-close style="margin-top:14px">Close</button>`)}
+ else if(d.act==='addben'){toast('Adding beneficiaries is not part of this demo.')}
+ else if(d.act==='toHome'){goTab('home')}
+});
+document.getElementById('screen').addEventListener('input',e=>{if(e.target.dataset.range==='amt'){S.loanAmt=+e.target.value;const p=e.target.selectionStart;rerender();const r=views.querySelector('[data-range]');r&&r.focus()}});
+document.getElementById('jr').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=b.dataset.go;
+ if(k==='login'){stack=['splash'];show('login')}
+ else if(k==='otp'){stack=['splash','login'];startOTP('login')}
+ else if(k==='transfer'||k==='cards'||k==='loan'||k==='home'){goTab(k)}
+});
+document.getElementById('reset').onclick=()=>{Object.assign(S,{bal:true,frozen:false,online:true,wallet:false,main:94250,loanDone:false,amt:''});reached.clear();stack=[];show('splash','fade')};
+/* fit the phone on small screens */
+function fit(){const dv=document.getElementById('device');const w=Math.min(1,(window.innerWidth-24)/416);dv.style.transform=w<1?`scale(${w})`:'';dv.style.marginBottom=w<1?`${-(844+26)*(1-w)}px`:'';}
+addEventListener('resize',fit);fit();
+show('splash','fade');
+}
+</script>
+</body>
+</html>
