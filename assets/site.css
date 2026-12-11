@@ -252,3 +252,36 @@ html[dir=rtl] .br-item:hover{transform:translateX(-3px)}
 .site-footer .foot-h{font-family:var(--font-head);color:#fff;font-size:.95rem;font-weight:700;margin:0 0 12px;line-height:1.3}
 h2.sec-title{margin-top:0}
 .c-card .c-h{font-size:1.12rem;margin:0 0 4px}
+
+/* ---------- signature: journey route on service pages ---------- */
+.journey .route{list-style:none;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-top:34px;padding-top:6px}
+.route-line{position:absolute;left:calc(100%/var(--n)/2);right:calc(100%/var(--n)/2);top:28px;height:3px;background:repeating-linear-gradient(90deg,#C9BFA8 0 8px,transparent 8px 14px)}
+.route-fill{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 2.6s cubic-bezier(.65,0,.35,1)}
+.route-rider{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(200,150,62,.25);opacity:0;transition:left 2.6s cubic-bezier(.65,0,.35,1),opacity .3s}
+.st{position:relative;text-align:center}
+.st-dot{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:var(--ink);color:#fff;font-family:Manrope,sans-serif;font-weight:800;border:4px solid var(--sand);position:relative;z-index:1;background:#5E7480;transform:scale(.82);transition:background .4s,transform .4s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*.55s + .15s)}
+.st h3{font-size:1.05rem;margin-bottom:4px}.st p{font-size:.92rem;color:var(--muted)}
+.journey.go .route-fill{transform:scaleX(1)}
+.journey.go .route-rider{left:100%;opacity:1}
+.journey.go .st-dot{background:var(--ink);transform:none}
+@media(max-width:980px){
+  .journey .route{grid-template-columns:1fr;gap:22px;padding-inline-start:64px}
+  .route-line{left:22px;right:auto;top:20px;bottom:20px;width:3px;height:auto;background:repeating-linear-gradient(180deg,#C9BFA8 0 8px,transparent 8px 14px)}
+  .route-fill{transform:scaleY(0);transform-origin:top}.journey.go .route-fill{transform:scaleY(1)}
+  .route-rider{left:50%;top:0;margin:-8px 0 0 -8px;transition:top 2.6s cubic-bezier(.65,0,.35,1),opacity .3s}
+  .route-rider,.journey.go .route-rider{display:none}
+  .st{text-align:start}.st-dot{position:absolute;inset-inline-start:-64px;top:-4px;margin:0}
+}
+
+/* ---------- signature: "how we work" route draws itself ---------- */
+.road[data-route]::before{transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.65,0,.35,1)}
+.road.go::before{transform:scaleX(1)}
+.road[data-route] .stop .n{background:#5E7480;transition:background .4s}
+.road[data-route] .stop:nth-child(2) .n{transition-delay:.6s}.road[data-route] .stop:nth-child(3) .n{transition-delay:1.2s}
+.road.go .stop .n{background:var(--ink)}
+
+/* ---------- signature: the T joins the C as you scroll ---------- */
+.story-mark[data-join] .t-part,.story-mark[data-join] .plus{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){
+  .route-fill,.route-rider,.st-dot,.road[data-route]::before,.road[data-route] .stop .n{transition:none!important}
+}

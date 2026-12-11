@@ -90,3 +90,33 @@
   var onChange = function () { render(false); };
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
 })();
+
+// Signature motion: routes draw themselves when seen; the gold T joins the white C on scroll.
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var routes = document.querySelectorAll('[data-route]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    routes.forEach(function (r) { r.classList.add('go'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    routes.forEach(function (r) { io.observe(r); });
+  }
+  var mark = document.querySelector('[data-join]');
+  if (!mark || reduce) return;
+  var t = mark.querySelector('.t-part'), plus = mark.querySelector('.plus'), eq = mark.querySelector('.equals');
+  var JOIN = -123; // T moves from beside the C into its place in the G (SVG units)
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = mark.getBoundingClientRect(), vh = window.innerHeight || 800;
+    var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / (vh * 0.55)));
+    var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    t.style.transform = 'translateX(' + (JOIN * e).toFixed(1) + 'px)';
+    plus.style.opacity = (0.7 * (1 - Math.min(1, e * 2))).toFixed(2);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
