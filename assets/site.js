@@ -15,7 +15,7 @@
   var host = document.querySelector('.lockup[data-anim]');
   if (!host || !host.animate) return;
   var F = 'Manrope,sans-serif', N = '#0E2A3B', G = '#C8963E', TL = '#8FC3C9', MU = '#8FA3B0';
-  var ARIA = 'GoTandem logo: the client and the technology team move together toward one goal';
+  var ARIA = 'GoTandem logo: our client and our technology team move together toward one goal';
   var P = 'fill="none" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"';
   var LAY = {
     wide: { w: 640, h: 300, cl: [150, 95], tm: [490, 95], lab: 26, sub: 13, goal: [320, 140], glab: 194,
@@ -35,7 +35,7 @@
       '<text class="glab" x="' + g[0] + '" y="' + L.glab + '" text-anchor="middle" fill="' + TL + '" font-family="' + F + '" font-weight="700" font-size="14" letter-spacing="1.5">ONE GOAL</text>' +
       '<g class="cl" style="transform-origin:' + c[0] + 'px ' + (c[1] + 20) + 'px"><g transform="translate(' + c[0] + ',' + c[1] + ')">' +
         '<circle r="44" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cy="-15" r="13" fill="#fff"/><path d="M-24 25 a24 24 0 0 1 48 0 Z" fill="#fff"/><path d="M0 6 l4 6 -4 13 -4 -13 Z" fill="' + N + '"/>' +
-        '<text y="' + (52 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="800" font-size="' + L.lab + '" fill="#fff">Client</text>' +
+        '<text y="' + (52 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="800" font-size="' + L.lab + '" fill="#fff">Our client</text>' +
         '<text y="' + (74 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="500" font-size="' + L.sub + '" fill="' + MU + '">Your vision and goals</text></g></g>' +
       '<g class="tm" style="transform-origin:' + t[0] + 'px ' + (t[1] + 20) + 'px"><g transform="translate(' + t[0] + ',' + t[1] + ')">' +
         '<circle r="44" fill="none" stroke="' + G + '" stroke-opacity=".35" stroke-width="2"/>' +
