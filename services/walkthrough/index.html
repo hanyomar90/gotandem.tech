@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking journey walkthroughs (demo) — GoTandem Technologies</title>
+<meta name="description" content="Demonstration walkthroughs of trade finance, supply chain finance and FX workflow journeys for banks, with sample data.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gotandem.tech/services/walkthrough/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+</style>
+<style>
+/* Walkthrough preview: each banking service as a clickable 5-step journey, mock screens with sample data */
+:root{--ink:#0E2A3B;--ink2:#12344A;--gold:#C8963E;--teal:#1F6F78;--tsoft:#E3EFF0;--mint:#8FC3C9;--sand:#F5F1E8;--line:#D9D3C6;--body:#33434C;--muted:#55646B;--ok:#2E7D5B}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--body);background:var(--sand)}
+h1,h2,h3,b.h{font-family:Manrope,sans-serif;color:var(--ink)}
+.top{max-width:1180px;margin:0 auto;padding:40px 24px 8px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;margin:8px 0 10px;line-height:1.12}
+.lead{max-width:680px}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.tabs{max-width:1180px;margin:22px auto 0;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap}
+.back-link{display:inline-block;margin-bottom:12px;color:var(--teal);font-weight:600;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+html.embed body{background:transparent}
+html.embed .top,html.embed .tabs{display:none}
+html.embed .stage{margin:0;padding:0}
+.tab{border:1px solid #C9D6DA;background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;font:600 .93rem Inter,sans-serif;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab:focus-visible,.btn:focus-visible,.step:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stage{max-width:1180px;margin:18px auto 48px;padding:0 24px}
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(14,42,59,.09);display:grid;grid-template-columns:330px minmax(0,1fr);overflow:hidden}
+.side{padding:28px 24px;border-inline-end:1px solid #EEE9DE;display:flex;flex-direction:column}
+.side h2{font-size:1.35rem;font-weight:800}
+.side .tl{font-size:.92rem;color:var(--muted);margin:4px 0 18px}
+.steps{list-style:none;display:grid;gap:4px;position:relative}
+.steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:repeating-linear-gradient(180deg,#C9BFA8 0 6px,transparent 6px 11px)}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;cursor:pointer;border:0;background:none;text-align:start;font:inherit;color:inherit;width:100%;position:relative}
+.step:hover{background:var(--sand)}
+.step .d{flex:none;width:28px;height:28px;border-radius:50%;background:#5E7480;color:#fff;font:800 .82rem Manrope,sans-serif;display:grid;place-items:center;margin-inline-start:7px;position:relative;z-index:1;transition:background .3s,transform .3s}
+.step b{display:block;font:700 .97rem Manrope,sans-serif;color:var(--ink)}
+.step span.s{font-size:.84rem;color:var(--muted)}
+.step.done .d{background:var(--gold)}
+.step[aria-current=step] .d{background:var(--ink);transform:scale(1.15)}
+.step[aria-current=step]{background:var(--sand)}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:20px}
+.btn{border:0;border-radius:10px;padding:11px 18px;font:600 .93rem Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn.p{background:var(--gold);color:var(--ink)}.btn.s{background:var(--tsoft);color:var(--teal)}
+.btn[disabled]{opacity:.45;cursor:default}
+.view{background:linear-gradient(160deg,#0E2A3B,#163E52);padding:34px;display:grid;place-items:center;min-height:560px;position:relative}
+.who{position:absolute;top:16px;inset-inline-start:20px;color:var(--mint);font-size:.78rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}
+.sample{position:absolute;bottom:14px;inset-inline-end:18px;color:#8FA3AD;font-size:.75rem}
+/* device frames */
+.browser{width:min(100%,600px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:in .35s ease}
+.bar{background:#EEF1F3;padding:9px 12px;display:flex;gap:6px;align-items:center}
+.bar i{width:9px;height:9px;border-radius:50%;background:#C9D2D7}.bar span{margin-inline-start:10px;font-size:.75rem;color:#55646B;background:#fff;border-radius:6px;padding:2px 10px;flex:1}
+.phone{width:290px;background:#fff;border-radius:34px;border:9px solid #071A25;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:in .35s ease}
+.scr{padding:20px}
+.phone .scr{min-height:470px;padding:22px 18px}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+/* ui bits */
+.ttl{font:800 1.08rem Manrope,sans-serif;color:var(--ink);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ttl small{font:600 .72rem Inter,sans-serif;color:var(--teal);background:var(--tsoft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.f{display:grid;gap:4px;margin-bottom:10px}
+.f label{font-size:.75rem;color:var(--muted);font-weight:600}
+.f .i{border:1px solid #D5DDE1;border-radius:8px;padding:8px 10px;font-size:.9rem;color:var(--ink);background:#FAFBFB}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;border:1px solid #D5DDE1;border-radius:8px;overflow:hidden;font-size:.85rem}
+.seg span{flex:1;text-align:center;padding:7px}.seg span.on{background:var(--ink);color:#fff}
+.ub{display:block;width:100%;text-align:center;background:var(--gold);color:var(--ink);font-weight:700;border-radius:9px;padding:10px;margin-top:6px;font-size:.9rem}
+.ub.g{background:var(--teal);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F3;font-size:.88rem}
+.row:last-child{border:0}
+.row b{color:var(--ink);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:#E2F2EA;color:var(--ok)}.pill.wait{background:#FBF1DF;color:#8A6420}.pill.info{background:var(--tsoft);color:var(--teal)}
+.chk{display:flex;gap:9px;align-items:center;padding:7px 0;font-size:.88rem}
+.chk i{width:18px;height:18px;border-radius:5px;background:var(--ok);display:grid;place-items:center;flex:none}
+.chk i::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.big{font:800 1.9rem Manrope,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.box{background:var(--sand);border-radius:10px;padding:12px;margin:10px 0}
+.otp{display:flex;gap:7px;justify-content:center;margin:16px 0}
+.otp span{width:34px;height:42px;border:2px solid #D5DDE1;border-radius:8px;display:grid;place-items:center;font:800 1.1rem Manrope;color:var(--ink)}
+.otp span.f1{border-color:var(--gold)}
+.tick{width:64px;height:64px;border-radius:50%;background:#E2F2EA;display:grid;place-items:center;margin:8px auto 12px}
+.tick::after{content:"";width:24px;height:12px;border:4px solid var(--ok);border-top:0;border-right:0;transform:rotate(-45deg) translate(2px,-3px)}
+.tl2{list-style:none;position:relative;padding-inline-start:18px}
+.tl2::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:#E3E7E9}
+.tl2 li{position:relative;padding:6px 0;font-size:.86rem}
+.tl2 li::before{content:"";position:absolute;left:-18px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tl2 time{color:var(--muted);font-size:.78rem;margin-inline-start:6px}
+.cardv{border-radius:14px;padding:16px;color:#fff;background:linear-gradient(135deg,#0E2A3B,#1F6F78);margin:10px 0}
+.cardv .n{letter-spacing:2px;margin-top:22px;font-variant-numeric:tabular-nums}
+.slider{height:6px;border-radius:3px;background:#E3E7E9;position:relative;margin:14px 0 6px}
+.slider::before{content:"";position:absolute;inset:0 40% 0 0;background:var(--gold);border-radius:3px}
+.slider::after{content:"";position:absolute;left:60%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;text-align:center;font-size:.72rem}
+.qa div{background:var(--sand);border-radius:10px;padding:10px 4px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:start;font-size:.72rem;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid #E3E7E9}
+td{padding:8px 4px;border-bottom:1px solid #EEF1F3}
+td.r,th.r{text-align:end}
+.caption{margin-top:16px;color:#DDE6EA;max-width:520px;text-align:center;font-size:.95rem}
+@media(max-width:900px){.card{grid-template-columns:1fr}.side{border:0;border-bottom:1px solid #EEE9DE}.view{min-height:0;padding:44px 14px 40px}}
+@media(max-width:600px){.g2{grid-template-columns:1fr}.phone{width:260px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+ <a class="back-link" href="/services/" target="_top">← Back to Services</a>
+ <div class="eyebrow">Demo · See the route first</div>
+ <h1>Walk through each journey before we build it.</h1>
+ <p class="lead">Pick a banking service, then click through its five steps to see the screens your branch, operations teams and customers would use.</p>
+ <p class="note">A demonstration, not a product. Every journey is designed around each bank’s own processes and systems. All names, amounts and references are sample data.</p>
+</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="stage"><div class="card">
+ <div class="side">
+  <h2 id="sname"></h2><p class="tl" id="stl"></p>
+  <ol class="steps" id="steps"></ol>
+  <div class="nav"><button class="btn s" id="prev">Back</button><button class="btn p" id="next">Next step</button></div>
+ </div>
+ <div class="view" id="view" aria-live="polite"></div>
+</div></div>
+</main>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add("embed");
+{
+const ph=(h)=>`<div class="phone"><div class="scr">${h}</div></div>`;
+const br=(url,h)=>`<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div class="scr">${h}</div></div>`;
+const f=(l,v)=>`<div class="f"><label>${l}</label><div class="i">${v}</div></div>`;
+const row=(a,b)=>`<div class="row"><span>${a}</span><b class="num">${b}</b></div>`;
+const chk=t=>`<div class="chk"><i></i>${t}</div>`;
+const S={
+ fx:{name:'FX Workflow',tl:'Branch request to booked deal, in one record.',steps:[
+  ['Branch request','The branch requests a rate','Branch officer',br('branch.bank / fx / new',`<div class="ttl">New FX request<small>Branch</small></div>${f('Customer','Sample Trading Co.')}<div class="g2">${f('Sell','USD')}${f('Buy','EGP')}</div>${f('Amount','USD 250,000')}<div class="f"><label>Rate type</label><div class="seg"><span>Standard</span><span class="on">Custom</span></div></div><span class="ub">Send to Treasury</span>`),'The branch captures the customer’s request and asks Treasury for a custom rate.'],
+  ['Treasury rate','Treasury quotes the rate','Treasury dealer',br('treasury.bank / fx / queue',`<div class="ttl">Rate requests<small>2 waiting</small></div>${row('Sample Trading Co. · USD 250,000','<span class="pill wait">Custom</span>')}${row('Sample Foods Co. · EUR 80,000','<span class="pill info">Standard</span>')}<div class="box">${f('Quoted rate (EGP per USD)','48.95')}${f('Valid for','15 minutes')}</div><span class="ub g">Send quote to branch</span>`),'Treasury sees every request in one queue and quotes a rate with a validity window.'],
+  ['Customer accepts','The customer confirms','Customer',ph(`<div class="ttl">Confirm your FX deal</div><div class="box">${row('You sell','USD 250,000')}${row('Rate','48.95')}${row('You receive','EGP 12,237,500')}</div><p style="font-size:.85rem;text-align:center">Enter the code we sent to your phone</p><div class="otp"><span>4</span><span>8</span><span>1</span><span>7</span><span class="f1"></span><span></span></div><span class="ub">Accept rate</span>`),'The customer accepts the quoted rate by one-time password, or by a signed form at the branch.'],
+  ['Book the deal','Booked in core banking','System',br('branch.bank / fx / FX-2026-00123',`<div class="tick"></div><p class="big" style="text-align:center;font-size:1.3rem">Deal booked</p><p style="text-align:center;font-size:.88rem;color:var(--muted)">Reference FX-2026-00123</p><div class="box">${row('Core banking posting','<span class="pill ok">Done</span>')}${row('Customer notified','<span class="pill ok">Sent</span>')}</div>`),'The accepted deal is booked in core banking automatically, with no re-keying.'],
+  ['Full record','Every step on record','Audit',br('ops.bank / fx / FX-2026-00123 / history',`<div class="ttl">Deal history<small>FX-2026-00123</small></div><ol class="tl2"><li>Request created by branch<time>10:02</time></li><li>Custom rate 48.95 quoted by Treasury<time>10:05</time></li><li>Customer accepted by OTP<time>10:09</time></li><li>Booked in core banking<time>10:09</time></li><li>Confirmation sent to customer<time>10:10</time></li></ol>`),'Every rate, approval and acceptance is kept in one place, ready for audit.']]},
+ trade:{name:'Trade Finance',tl:'From the branch request to a closed case.',steps:[
+  ['Request','The customer applies','Branch officer',br('branch.bank / trade / new-lc',`<div class="ttl">Import LC application<small>Draft</small></div>${f('Applicant','Sample Foods Co.')}${f('Beneficiary','Sample Exporter Ltd.')}<div class="g2">${f('Amount','USD 600,000')}${f('Expiry','15 Mar 2027')}</div>${f('Documents attached','Pro-forma invoice, application form')}<span class="ub">Submit to trade operations</span>`),'The branch captures the LC application and its documents in one digital form.'],
+  ['Check','Trade operations review','Trade operations',br('ops.bank / trade / LC-2026-0441',`<div class="ttl">Document check<small>LC-2026-0441</small></div>${chk('Application form signed')}${chk('Pro-forma invoice matches amount')}${chk('Terms and expiry within policy')}${chk('Customer limit available')}<span class="ub g">Send to screening</span>`),'Trade operations check the documents and details against a clear checklist.'],
+  ['Screen & approve','Screening and approvals','Compliance',br('ops.bank / trade / LC-2026-0441 / approvals',`<div class="ttl">Screening & approvals</div>${row('Sanctions screening','<span class="pill ok">No match</span>')}${row('Maker · Trade officer','<span class="pill ok">Approved</span>')}${row('Checker · Trade manager','<span class="pill ok">Approved</span>')}<span class="ub">Issue LC</span>`),'Compliance screening and maker-checker approvals happen in the flow, never by email.'],
+  ['Issue or process','The LC is issued','System',br('ops.bank / trade / LC-2026-0441',`<div class="tick"></div><p class="big" style="text-align:center;font-size:1.3rem">LC issued</p><div class="box">${row('SWIFT MT700','<span class="pill ok">Sent</span>')}${row('Margin and fees','<span class="pill ok">Posted</span>')}${row('Customer advice','<span class="pill ok">Sent</span>')}</div>`),'The LC is issued, the SWIFT message sent and the postings made in core banking.'],
+  ['Settle & close','Settled with a full record','Trade operations',br('ops.bank / trade / LC-2026-0441 / history',`<div class="ttl">Case history<small>Closed</small></div><ol class="tl2"><li>Application received at branch<time>2 Dec</time></li><li>Documents checked<time>2 Dec</time></li><li>Screened and approved<time>3 Dec</time></li><li>LC issued, MT700 sent<time>3 Dec</time></li><li>Settled and closed<time>11 Feb</time></li></ol>`),'Settlement is booked and the case closes with its complete history.']]},
+ scf:{name:'Supply Chain Finance',tl:'Anchor, suppliers and the bank on one platform.',steps:[
+  ['Set up the programme','Programme and limits','Bank',br('bank.scf / programmes / new',`<div class="ttl">New programme<small>Reverse factoring</small></div>${f('Anchor','Sample Foods Co.')}<div class="g2">${f('Programme limit','EGP 50,000,000')}${f('Tenor','Up to 120 days')}</div>${f('Discount margin','Agreed per programme')}<span class="ub">Activate programme</span>`),'The bank sets up the anchor’s programme, limit and terms.'],
+  ['Onboard suppliers','Suppliers and sub-limits','Bank',br('bank.scf / Sample Foods Co. / suppliers',`<div class="ttl">Suppliers<small>3 active</small></div><table><tr><th>Supplier</th><th class="r">Sub-limit (EGP)</th></tr><tr><td>Sample Packaging</td><td class="r num">15,000,000</td></tr><tr><td>Sample Dairy Farm</td><td class="r num">20,000,000</td></tr><tr><td>Sample Logistics</td><td class="r num">8,000,000</td></tr></table>`),'Suppliers join the programme, each with a sub-limit linked to the anchor.'],
+  ['Approve invoices','The anchor approves','Anchor',br('anchor.portal / invoices',`<div class="ttl">Invoices to approve<small>Anchor portal</small></div><table><tr><th>Supplier</th><th class="r">Amount (EGP)</th><th class="r">Status</th></tr><tr><td>Sample Packaging</td><td class="r num">1,000,000</td><td class="r"><span class="pill ok">Approved</span></td></tr><tr><td>Sample Dairy Farm</td><td class="r num">2,400,000</td><td class="r"><span class="pill wait">Pending</span></td></tr></table><span class="ub">Approve selected</span>`),'The anchor confirms which supplier invoices it will pay.'],
+  ['Finance early','The bank pays early','Supplier',ph(`<div class="ttl">Get paid early</div><div class="box">${row('Invoice','EGP 1,000,000')}${row('Due in','90 days')}${row('Discount','EGP 32,500')}</div><p style="text-align:center;font-size:.8rem;color:var(--muted)">You receive today</p><p class="big" style="text-align:center">EGP 967,500</p><span class="ub">Request early payment</span>`),'The supplier is paid early against the approved invoice, at the agreed discount.'],
+  ['Repay at maturity','The anchor repays','Bank',br('bank.scf / invoices / due',`<div class="ttl">Due this week</div>${row('Sample Packaging · EGP 1,000,000','<span class="pill ok">Repaid</span>')}${row('Sample Logistics · EGP 650,000','<span class="pill info">Due Thu</span>')}<div class="box">${row('Programme used','EGP 18,400,000')}${row('Available','EGP 31,600,000')}</div>`),'The anchor pays the bank on the due date and the limit becomes available again.']]},
+ dc:{name:'Digital Channels',tl:'From registration to everyday banking and back office.',steps:[
+  ['Register','With CIF, account or card','Customer',ph(`<div class="ttl">Register</div><p style="font-size:.85rem;margin-bottom:10px">Choose how you want to identify yourself</p><div class="seg" style="margin-bottom:12px"><span>CIF</span><span>Account</span><span class="on">Card</span></div>${f('Card number','5299 •••• •••• 4417')}${f('Card PIN','••••')}${f('Mobile number on file','+20 10 •••• 5821')}<span class="ub">Continue</span><p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:8px">You can also use your CIF or account number</p>`),'The customer registers with any one of three keys they already have: CIF number, account number or card.'],
+  ['Log in','Biometric or manual','Customer',ph(`<div class="ttl">Welcome back</div><div style="text-align:center;margin:14px 0 6px"><div style="width:74px;height:74px;border-radius:20px;margin:0 auto;border:3px solid var(--gold);display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 10v1M15 10v1M12 10v3.5h-1M9.5 16c1.5 1 3.5 1 5 0"/></svg></div><p style="font-size:.85rem;margin-top:8px">Log in with Face ID</p></div><p style="text-align:center;font-size:.75rem;color:var(--muted);margin:10px 0">or log in manually</p>${f('Username','sample.customer')}${f('Password','••••••••')}<span class="ub">Log in</span>`),'Customers log in with biometrics, or manually with username and password.'],
+  ['Verify','2FA one-time password','Customer',ph(`<div class="ttl">Verify it’s you</div><p style="font-size:.85rem;text-align:center">We sent a 6-digit code to<br><b>+20 10 •••• 5821</b></p><div class="otp"><span>3</span><span>9</span><span>0</span><span>2</span><span>6</span><span class="f1"></span></div><p style="font-size:.78rem;color:var(--muted);text-align:center">Resend code in 0:42</p><span class="ub">Verify</span>`),'A second factor, a one-time password sent to the registered mobile, confirms the login.'],
+  ['Bank every day','Balance, accounts, cards, payments','Customer',ph(`<p style="font-size:.8rem;color:var(--muted)">Total balance</p><p class="big">EGP 48,250</p><div class="qa"><div>Accounts</div><div>Cards</div><div>Transfer</div><div>Pay</div></div><div class="cardv"><div style="font-size:.8rem">Debit card</div><div class="n">•••• 4417</div></div>${row('Supermarket','−EGP 1,240')}${row('Salary','+EGP 22,000')}`),'Balances, accounts, cards, transfers and payments in the mobile and web channels.'],
+  ['Borrow','Apply for a loan in the app','Customer',ph(`<div class="ttl">Personal loan</div><p style="font-size:.85rem">How much do you need?</p><p class="big">EGP 150,000</p><div class="slider"></div><div class="box">${row('Tenor','36 months')}${row('Monthly instalment','Shown before you apply')}</div><span class="ub">Apply now</span>`),'Loans and credit products applied for and managed inside the channel.'],
+  ['Pay with wallets','Add your card to a wallet','Customer',ph(`<div class="ttl">Add to wallet</div><div class="cardv"><div style="font-size:.8rem">Debit card</div><div class="n">•••• 4417</div></div><div class="box" style="font-size:.85rem">Your card is replaced by a secure token. Your real card number is never shared with shops.</div><span class="ub">Add card to wallet</span>`),'Cards are tokenized and added to digital wallets for safe payments.'],
+  ['Run it','Your teams in control','Back office',br('admin.bank / limits',`<div class="ttl">Transfer limits<small>Back office</small></div><table><tr><th>Segment</th><th class="r">Daily limit (EGP)</th></tr><tr><td>Retail</td><td class="r num">100,000</td></tr><tr><td>SME</td><td class="r num">1,000,000</td></tr><tr><td>Corporate</td><td class="r num">Per mandate</td></tr></table><span class="ub g">Submit change for approval</span>`),'Your teams manage users, limits, offers and content from the back office, with approvals.']]}
+};
+const order=[['trade','Trade Finance'],['scf','Supply Chain Finance'],['fx','FX Workflow']];
+const h=(location.hash||'').slice(1);let cur=order.some(o=>o[0]===h)?h:'trade',i=0;
+const tabs=document.getElementById('tabs'),steps=document.getElementById('steps'),view=document.getElementById('view');
+tabs.innerHTML=order.map(([k,n])=>`<button class="tab" role="tab" data-k="${k}">${n}</button>`).join('');
+function render(){
+ const s=S[cur],st=s.steps[i];
+ tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cur));
+ document.getElementById('sname').textContent=s.name;document.getElementById('stl').textContent=s.tl;
+ steps.innerHTML=s.steps.map((x,j)=>`<li><button class="step${j<i?' done':''}" data-j="${j}"${j===i?' aria-current="step"':''}><span class="d">${j+1}</span><span><b>${x[0]}</b><span class="s">${x[1]}</span></span></button></li>`).join('');
+ view.innerHTML=`<div class="who">${st[2]}</div>${st[3]}<p class="caption">${st[4]}</p><div class="sample">Sample data</div>`;
+ document.getElementById('prev').disabled=i===0;
+ document.getElementById('next').textContent=i===s.steps.length-1?'Start again':'Next step';
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;i=0;history.replaceState(null,'','#'+cur);render()}});
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b){i=+b.dataset.j;render()}});
+document.getElementById('prev').onclick=()=>{if(i>0){i--;render()}};
+document.getElementById('next').onclick=()=>{const n=S[cur].steps.length;i=(i+1)%n;render()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){document.getElementById('next').click()}if(e.key==='ArrowLeft'){document.getElementById('prev').click()}});
+render();
+}
+</script>
+</body>
+</html>

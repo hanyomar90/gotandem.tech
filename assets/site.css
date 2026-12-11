@@ -317,3 +317,4 @@ h2.sec-title{margin-top:0}
 .demo-open{margin-top:18px}
 @media(max-width:1000px){.demo-frame{display:none}}
 @media(min-width:1001px){.demo-open{background:transparent;color:var(--teal);padding:0;border-bottom:1.5px solid var(--gold);border-radius:0}}
+.demo-frame.plain{background:transparent;border:0;border-radius:22px}
