@@ -9,13 +9,13 @@
   });
 })();
 
-// Hero logo animation: Client, then Technology team, then one goal, then GoTandem.
+// Hero logo animation: Our client, then Our team, then one goal, then GoTandem.
 // Two layouts: wide (tablets and desktops) and tall (phones).
 (function () {
   var host = document.querySelector('.lockup[data-anim]');
   if (!host || !host.animate) return;
   var F = 'Manrope,sans-serif', N = '#0E2A3B', G = '#C8963E', TL = '#8FC3C9', MU = '#8FA3B0';
-  var ARIA = 'GoTandem logo: our client and our technology team move together toward one goal';
+  var ARIA = 'GoTandem logo: our client and our team move together toward one goal';
   var P = 'fill="none" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"';
   var LAY = {
     wide: { w: 640, h: 300, cl: [150, 95], tm: [490, 95], lab: 26, sub: 13, goal: [320, 140], glab: 194,
@@ -43,7 +43,7 @@
         '<circle cx="22" cy="-9" r="9" fill="' + G + '" fill-opacity=".6"/><path d="M6 21 a16 16 0 0 1 32 0 Z" fill="' + G + '" fill-opacity=".6"/>' +
         '<circle cy="-15" r="12" fill="' + G + '"/><path d="M-22 25 a22 22 0 0 1 44 0 Z" fill="' + G + '"/>' +
         '<rect x="22" y="-43" width="34" height="20" rx="6" fill="' + TL + '"/><text x="39" y="-28" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="' + N + '">&lt;/&gt;</text>' +
-        '<text y="' + (52 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="800" font-size="' + L.lab + '" fill="' + G + '">Technology team</text>' +
+        '<text y="' + (52 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="800" font-size="' + L.lab + '" fill="' + G + '">Our team</text>' +
         '<text y="' + (74 + L.lab) + '" text-anchor="middle" font-family="' + F + '" font-weight="500" font-size="' + L.sub + '" fill="' + MU + '">Our engineers</text></g></g>' +
       '<g class="mpos" transform="translate(' + L.m1[0] + ',' + L.m1[1] + ')"><g transform="scale(' + L.ms + ') translate(-60,-60)">' +
         '<path class="arc" d="M88.3 31.7 A40 40 0 1 0 100 60" stroke="#fff" ' + P + '/><path class="bar" d="M54 60 H100" stroke="' + G + '" ' + P + '/><path class="stem" d="M77 62 V78" stroke="' + G + '" ' + P + '/></g></g>' +
