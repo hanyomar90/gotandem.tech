@@ -232,3 +232,13 @@ html[dir=rtl] .br-item:hover{transform:translateX(-3px)}
 .dd>button.on{color:var(--teal)}
 @media(max-width:980px){.bank-grid,.mod-grid-4,.feat-grid,.next-3{grid-template-columns:1fr}}
 @media(min-width:981px) and (max-width:1180px){.mod-grid-4{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- story mark: the two parts, C (client) + T (our team) ---------- */
+.story-mark.split{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:36px 28px}
+.story-mark.split .parts{width:100%;max-width:400px;height:auto;overflow:visible}
+.story-mark.split .parts text{font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.6px;fill:#fff}
+.story-mark.split .parts text.gold{fill:var(--gold)}
+.story-mark .equals{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);--g:#fff}
+.story-mark .equals>span:first-child{color:var(--mint);font-family:Manrope,sans-serif;font-weight:700;font-size:1.3rem}
+.story-mark .equals .wm{font-size:1.35rem;color:#fff}.story-mark .equals .wm .go{color:var(--mint)}
+@media(max-width:520px){.story-mark.split{gap:20px;padding:28px 16px}.story-mark .equals .wm{font-size:1.1rem}}
