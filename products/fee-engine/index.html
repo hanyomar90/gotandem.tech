@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoTandem Fee Engine | Core-Agnostic Fees Management for Banks</title>
+<meta name="description" content="One fee engine for every fee type and every channel, independent of your core banking system: tiered, percentage, bundles, waivers, IFRS 15 accruals and tax.">
+<link rel="canonical" href="https://gotandem.tech/products/fee-engine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoTandem Technologies">
+<meta property="og:title" content="GoTandem Fee Engine | Core-Agnostic Fees Management for Banks">
+<meta property="og:description" content="One fee engine for every fee type and every channel, independent of your core banking system: tiered, percentage, bundles, waivers, IFRS 15 accruals and tax.">
+<meta property="og:url" content="https://gotandem.tech/products/fee-engine/">
+<meta property="og:image" content="https://gotandem.tech/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GoTandem Technologies — Two teams. One direction.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GoTandem Fee Engine | Core-Agnostic Fees Management for Banks">
+<meta name="twitter:description" content="One fee engine for every fee type and every channel, independent of your core banking system: tiered, percentage, bundles, waivers, IFRS 15 accruals and tax.">
+<meta name="twitter:image" content="https://gotandem.tech/assets/og-image.png">
+<meta name="theme-color" content="#0E2A3B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1e2345f6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GoTandem Fee Engine","url":"https://gotandem.tech/products/fee-engine/","applicationCategory":"FinanceApplication","applicationSubCategory":"Fees management","operatingSystem":"Web, cloud, on-premises","description":"One fee engine for every fee type and every channel, independent of your core banking system: tiered, percentage, bundles, waivers, IFRS 15 accruals and tax.","publisher":{"@type":"Organization","@id":"https://gotandem.tech/#organization","name":"GoTandem Technologies","alternateName":["GoTandem","جو تاندم"],"url":"https://gotandem.tech/","logo":"https://gotandem.tech/assets/logo-512.png","image":"https://gotandem.tech/assets/og-image.png","email":"contact@gotandem.tech","slogan":"Two teams. One direction.","description":"GoTandem Technologies is an Egyptian company that builds systems for banks, financial institutions and large enterprises. We offer banking services, AI services and engineering teams that work as an extension of yours. Our roots are in banking technology, so we design for regulation, security and scale from day one.","address":{"@type":"PostalAddress","addressCountry":"EG"},"areaServed":{"@type":"Country","name":"Egypt"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"contact@gotandem.tech","availableLanguage":["English","Arabic"]},"knowsAbout":["Digital banking","Mobile banking","Internet banking","Digital onboarding and eKYC","Trade finance","Letters of credit","Documentary collections","Letters of guarantee","Supply chain finance","Reverse factoring","FX workflow","Artificial intelligence","Software engineering"]},"featureList":["Flat & percentage","Tiered & slab","Minimum & maximum caps","Bundles & subscriptions","Volume counters","Time-based","Periodic commissions","Multi-currency & tax","No-code fee designer","Revenue simulator","Customer fee transparency","Revenue leakage radar"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gotandem.tech/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://gotandem.tech/products/fee-engine/"},{"@type":"ListItem","position":3,"name":"GoTandem Fee Engine","item":"https://gotandem.tech/products/fee-engine/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we have to replace the fees in our core banking system?","acceptedAnswer":{"@type":"Answer","text":"No. The Fee Engine becomes the place where fees are defined and calculated. Your core banking system keeps posting the accounting entries, so it stays the system of record for accounts."}},{"@type":"Question","name":"Which channels can use it?","acceptedAnswer":{"@type":"Answer","text":"Any channel that can call an API: mobile and internet banking, branch systems, corporate and SME portals, and partner channels. They all get the same fee for the same transaction."}},{"@type":"Question","name":"Which core banking systems does it work with?","acceptedAnswer":{"@type":"Answer","text":"It has ready integration for Temenos T24, and the integration layer can be adapted to any other core banking system."}},{"@type":"Question","name":"Can business teams change fees without IT?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fees are built in a no-code designer and go live only after maker-checker approval, on the date you choose."}},{"@type":"Question","name":"How is it deployed?","acceptedAnswer":{"@type":"Answer","text":"As cloud-native microservices, in your own data centre or as SaaS."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="gt" viewBox="0 0 120 120"><path d="M88.3 31.7 A40 40 0 1 0 100 60" fill="none" stroke="var(--g,#0E2A3B)" stroke-width="12" stroke-linecap="round"/><path d="M77 62 V78" fill="none" stroke="#C8963E" stroke-width="12" stroke-linecap="round"/><path d="M54 60 H100" fill="none" stroke="#C8963E" stroke-width="12" stroke-linecap="round"/></symbol>
+ <symbol id="tick" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#C8963E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="/" aria-label="GoTandem Technologies home"><svg width="38" height="38"><use href="#gt"/></svg><span class="wm"><span class="go">Go</span><span class="td">Tandem</span></span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" aria-label="Main">
+   <a href="/about/">About</a>
+   <div class="dd"><button aria-haspopup="true" class="on">Products <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="dd-menu"><a href="/products/fee-engine/"><b>GoTandem Fee Engine</b><span>Every fee, every channel, any core banking system</span></a></div></div>
+   <div class="dd"><button aria-haspopup="true">Banking Services <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="dd-menu"><a href="/services/digital-channels/"><b>Digital Channels</b><span>Mobile and internet banking for retail, corporate and SME</span></a><a href="/services/trade-finance/"><b>Trade Finance</b><span>LC, collections and guarantees, import and export</span></a><a href="/services/supply-chain-finance/"><b>Supply Chain Finance</b><span>Supplier finance, invoice discounting and portals</span></a><a href="/services/fx-workflow/"><b>FX Workflow</b><span>Branch FX requests, rates, acceptance and booking</span></a></div></div>
+   <a href="/services/">Services</a>
+   <a href="/contact/">Contact</a>
+   <a class="btn btn-ink" href="/contact/">Talk to our team</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="page-hero">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Products</span><span>/</span><span aria-current="page">Fee Engine</span></nav>
+  <span class="pill-l">Product · Fees management</span>
+  <h1>GoTandem Fee Engine</h1>
+  <div class="tl">Every fee, every channel, any core banking system.</div>
+  <p>GoTandem Fee Engine calculates, explains and governs every fee your bank or organization charges, in one place. It is the fee engine of record: it works out the fee, and your core banking system only posts the accounting entries. Every channel asks the same engine, so a customer sees the same fee on mobile, internet banking or at the branch.</p>
+  <div class="ctas"><a class="btn btn-gold" href="/contact/">Talk to our team</a></div>
+ </div>
+</section>
+<section class="why"><div class="wrap why-grid"><div><div class="eyebrow">Why it matters</div></div><p class="why-p">Fees usually live in many places: core banking parameter tables, channel code, spreadsheets and manual waivers. The same transfer can cost differently on two channels, a waiver can slip through without approval, and finance struggles to see where revenue leaks. A single fee engine puts every rule, waiver and change in one governed place.</p></div></section>
+<section class="fit-sec dark">
+ <div class="wrap">
+  <div class="eyebrow">How it fits</div>
+  <h2>Independent of your core. Ready for every channel.</h2>
+  <p class="lead">Channels ask the engine for a fee quote before the customer confirms. Once the transaction is done, the engine sends the posting to your core banking system and events to finance and analytics.</p>
+  <div class="fit" data-route>
+   <div class="fit-col"><div class="fit-t">Channels</div><ul class="fit-list"><li>Mobile banking</li><li>Internet banking</li><li>Branch</li><li>Corporate & SME portals</li><li>Partner & API channels</li></ul></div>
+   <div class="fit-flow" aria-hidden="true"><span class="fl">Fee quote</span><i></i></div>
+   <div class="fit-core"><svg width="54" height="54" style="--g:#fff" aria-hidden="true"><use href="#gt"/></svg><b>Fee Engine</b><span>Fees · waivers · tax · rules</span></div>
+   <div class="fit-flow" aria-hidden="true"><span class="fl">Postings &amp; events</span><i></i></div>
+   <div class="fit-col"><div class="fit-t">Your systems</div><ul class="fit-list tg"><li><b>Core banking</b><span>Posts the accounting entries: Temenos T24 ready, any core adaptable</span></li><li><b>Finance & GL</b><span>Revenue, accruals and reconciliation</span></li><li><b>Analytics</b><span>Fee, waiver and leakage insight</span></li></ul></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <h2 class="sec-title">Every fee type, in one engine</h2>
+  <div class="fm-grid"><div class="fm"><h3>Flat & percentage</h3><p>A fixed amount or a percentage of the transaction.</p></div><div class="fm"><h3>Tiered & slab</h3><p>Different rates by amount band or volume.</p></div><div class="fm"><h3>Minimum & maximum caps</h3><p>Floors and ceilings on any fee.</p></div><div class="fm"><h3>Bundles & subscriptions</h3><p>Monthly packages with included transactions.</p></div><div class="fm"><h3>Volume counters</h3><p>Fees that change after a monthly number of transactions.</p></div><div class="fm"><h3>Time-based</h3><p>Different fees by time or period.</p></div><div class="fm"><h3>Periodic commissions</h3><p>Commissions over the life of an LC or LG.</p></div><div class="fm"><h3>Multi-currency & tax</h3><p>FX at the time of charging, with a tax engine per country.</p></div></div>
+  <div class="serve" style="margin-top:26px"><span class="eyebrow" style="margin-inline-end:6px">Built for every line of business</span><span class="chip">Retail banking</span><span class="chip">Corporate & SME</span><span class="chip">Payments (InstaPay, SWIFT, PAPSS)</span><span class="chip">Trade finance (LC, IDC, LG)</span><span class="chip">Cards</span><span class="chip">Non-bank organizations</span></div>
+ </div>
+</section>
+<section class="sand">
+ <div class="wrap">
+  <h2 class="sec-title">What makes it different</h2>
+  <div class="sig-grid"><div class="sigc"><span class="sig-n">01</span><h3>No-code fee designer</h3><p>Product teams build and change fees themselves, with no development project.</p></div><div class="sigc"><span class="sig-n">02</span><h3>Revenue simulator</h3><p>See the revenue impact of a new fee before it goes live.</p></div><div class="sigc"><span class="sig-n">03</span><h3>Customer fee transparency</h3><p>The exact fee before the customer confirms, itemized receipts and a monthly fee statement.</p></div><div class="sigc"><span class="sig-n">04</span><h3>Revenue leakage radar</h3><p>Flags waived, failed and uncollected fees as they happen.</p></div></div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <h2 class="sec-title">Waivers, collection and governance</h2>
+  <div class="gv-grid"><div class="gv"><h3>Waivers & discounts</h3><p>Rule-based waivers by segment, campaign, relationship balance and loyalty, plus manual waivers with maker-checker approval.</p></div><div class="gv"><h3>Collection & accounting</h3><p>Real-time, deferred and periodic collection, with accruals under IFRS 15, a pending-fee queue for insufficient balance, and automatic reversals and refunds.</p></div><div class="gv"><h3>Governed changes</h3><p>Maker-checker approvals, versioning, effective dates, scheduled go-live, rollback and an immutable audit trail.</p></div></div>
+ </div>
+</section>
+<section class="sand">
+ <div class="wrap two-col">
+  <div><h2 class="sec-title">Under the hood</h2><ul class="cap-grid" style="grid-template-columns:1fr"><li><svg width="16" height="16"><use href="#tick"/></svg><span>A fee quote API that answers in under 50 ms, for every channel</span></li><li><svg width="16" height="16"><use href="#tick"/></svg><span>Event-driven posting to core banking, GL and analytics</span></li><li><svg width="16" height="16"><use href="#tick"/></svg><span>GoTandem’s own rule engine with decision tables, no third-party licence</span></li><li><svg width="16" height="16"><use href="#tick"/></svg><span>Cloud-native microservices: in your data centre or as SaaS</span></li><li><svg width="16" height="16"><use href="#tick"/></svg><span>Ready integration for Temenos T24, adaptable to any core banking system</span></li><li><svg width="16" height="16"><use href="#tick"/></svg><span>Designed for Central Bank of Egypt fee disclosure and consumer-protection requirements</span></li></ul></div>
+  <div class="trust-card" style="background:#fff">
+   <div class="eyebrow">How we engage</div>
+   <h2 class="sec-title" style="font-size:1.35rem">Licensed as a product</h2>
+   <p>GoTandem Fee Engine is owned and built by GoTandem and licensed to banks and organizations, with implementation and support from our team.</p>
+   <a class="textlink" href="/contact/" style="margin-top:16px">Talk to our team <svg class="arrow" width="16" height="16"><use href="#arr"/></svg></a>
+  </div>
+ </div>
+</section>
+<section class="faq">
+ <div class="wrap">
+  <div class="eyebrow">FAQ</div>
+  <h2 class="sec-title">Questions banks ask us</h2>
+  <div class="faq-list"><details><summary>Do we have to replace the fees in our core banking system?</summary><p>No. The Fee Engine becomes the place where fees are defined and calculated. Your core banking system keeps posting the accounting entries, so it stays the system of record for accounts.</p></details><details><summary>Which channels can use it?</summary><p>Any channel that can call an API: mobile and internet banking, branch systems, corporate and SME portals, and partner channels. They all get the same fee for the same transaction.</p></details><details><summary>Which core banking systems does it work with?</summary><p>It has ready integration for Temenos T24, and the integration layer can be adapted to any other core banking system.</p></details><details><summary>Can business teams change fees without IT?</summary><p>Yes. Fees are built in a no-code designer and go live only after maker-checker approval, on the date you choose.</p></details><details><summary>How is it deployed?</summary><p>As cloud-native microservices, in your own data centre or as SaaS.</p></details></div>
+ </div>
+</section>
+<section class="dark cta-band">
+ <div class="wrap">
+  <div class="eyebrow">Let's ride together</div>
+  <h2>See your solution before you commit.</h2>
+  <p class="lead">Tell us where you want to go. We will show you the route before we start, and stay with you until you get there.</p>
+  <div class="ctas"><a class="btn btn-gold" href="/contact/">Talk to our team</a><a class="btn btn-line-w" href="/services/">Explore our services</a></div>
+  <div class="mail"><a href="mailto:contact@gotandem.tech" dir="ltr">contact@gotandem.tech</a></div>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <div class="brand"><svg width="30" height="30" style="--g:#fff" aria-hidden="true"><use href="#gt"/></svg><span class="wm"><span class="go">Go</span><span class="td">Tandem</span></span></div>
+    <p class="foot-tag">Two teams. One direction.</p>
+   </div>
+   <div><h2 class="foot-h">Products</h2><ul><li><a href="/products/fee-engine/">GoTandem Fee Engine</a></li></ul></div>
+   <div><h2 class="foot-h">Banking Services</h2><ul><li><a href="/services/digital-channels/">Digital Channels</a></li><li><a href="/services/trade-finance/">Trade Finance</a></li><li><a href="/services/supply-chain-finance/">Supply Chain Finance</a></li><li><a href="/services/fx-workflow/">FX Workflow</a></li></ul></div>
+   <div><h2 class="foot-h">Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+   <div><h2 class="foot-h">Get in touch</h2><ul><li><a href="mailto:contact@gotandem.tech" dir="ltr">contact@gotandem.tech</a></li><li><a href="/contact/">Talk to our team</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© <span data-year>2026</span> GoTandem Technologies. All rights reserved.</span><span>gotandem.tech</span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=d9e867e9"></script>
+</body>
+</html>
