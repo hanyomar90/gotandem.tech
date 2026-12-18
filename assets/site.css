@@ -357,3 +357,20 @@ h2.sec-title{margin-top:0}
 @media(min-width:981px) and (max-width:1180px){.fm-grid,.sig-grid{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.fit.go .fit-flow i{animation:none}}
 @media(min-width:981px){.foot-grid{grid-template-columns:1.3fr repeat(4,1fr)}}
+/* Dec 18: one Banking Products & Services menu, footer column and home section */
+.dd-mega .dd-menu{width:720px;padding:16px}
+.mm-grid{columns:2;column-gap:14px}.mm-g{break-inside:avoid;margin-bottom:6px}
+.mm-h{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding:8px 12px 2px}
+.dd-menu a.mm-all{display:flex;align-items:center;gap:6px;margin-top:8px;border-top:1px solid #EEE9DE;border-radius:0 0 10px 10px;font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:.92rem}
+.foot-offer .fo-grid{columns:2;column-gap:24px}.foot-offer .fo-grid ul{break-inside:avoid;margin-bottom:10px}
+.foot-offer .fo-h{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.offer .grp-h{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:46px 0 16px}
+.offer .bank-grid+.grp-h{margin-top:46px}
+.offer .svc-grid{margin-top:0}
+@media(min-width:981px){.foot-grid{grid-template-columns:1.2fr 2.2fr 1fr 1fr}}
+@media(max-width:980px){.dd-mega .dd-menu{width:auto;padding:0 0 8px}.mm-grid,.foot-offer .fo-grid{columns:1}.foot-offer{grid-column:1/-1}}
+@media(min-width:981px){.dd-mega .dd-menu{inset-inline-start:50%;transform:translateX(-50%)}html[dir=rtl] .dd-mega .dd-menu{transform:translateX(50%)}.dd-mega .dd-menu::before{inset-inline:0}}
+.offer .svc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.offer .svc:hover{border-color:var(--gold)}
+.offer .svc h3{color:#fff}.offer .svc p,.offer .svc li{color:#C9D5DB}
+.offer .chip{color:#DDE6EA;border-color:rgba(255,255,255,.28);background:transparent}
