@@ -374,3 +374,7 @@ h2.sec-title{margin-top:0}
 .offer .svc:hover{border-color:var(--gold)}
 .offer .svc h3{color:#fff}.offer .svc p,.offer .svc li{color:#C9D5DB}
 .offer .chip{color:#DDE6EA;border-color:rgba(255,255,255,.28);background:transparent}
+.bank-grid.one{grid-template-columns:1fr}
+@media(min-width:981px){.prod.wide{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}.prod.wide>*{grid-column:1}.prod.wide>ul{grid-column:2;grid-row:1/span 5;align-self:center;margin:0}}
+.offer .bank-grid{margin-top:0}
+.prod.wide>.pill{justify-self:start}
